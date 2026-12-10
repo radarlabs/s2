@@ -1,0 +1,9 @@
+# Security owns the config that steers automated review in this repo: the
+# Claude review workflow, the agent instruction files it loads, and the evals.
+/.github/CODEOWNERS @radarlabs/security
+**/.claude/** @radarlabs/security
+**/CLAUDE.md @radarlabs/security
+**/AGENTS.md @radarlabs/security
+**/REVIEW.md @radarlabs/security
+evals/** @radarlabs/security
+/.github/workflows/claude*.yml @radarlabs/security
