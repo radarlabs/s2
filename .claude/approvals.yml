@@ -1,0 +1,13 @@
+# .claude/approvals.yml
+version: 1
+mode: observe
+rules:
+  - purpose: "Every change takes one human reviewer who isn't the author."
+    paths: ["**"]
+    verdict:
+      claude: comments
+      seats: [{ count: 1, from: [humans, "!pr/authors"] }]
+    override:
+      - if: "ANY pr/authors = bots"
+        verdict:
+          seats: [{ count: 2, from: [humans, "!pr/authors"] }]
