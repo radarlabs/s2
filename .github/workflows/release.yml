@@ -9,7 +9,7 @@ on:
 
 jobs:
   # Build one N-API prebuild per platform/arch. N-API is ABI-stable across
-  # Node versions, so a single build per platform serves Node 22/24/26.
+  # Node versions, so a single build per platform serves Node 20/22/24.
   prebuild:
     name: prebuild (${{ matrix.name }})
     runs-on: ${{ matrix.os }}
@@ -29,7 +29,7 @@ jobs:
           submodules: recursive
       - uses: actions/setup-node@v6
         with:
-          node-version: 22
+          node-version: 20
       - run: npm ci --ignore-scripts
       - run: JOBS=max npm run build
       - name: Smoke test the prebuild
