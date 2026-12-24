@@ -146,6 +146,9 @@ if anything has changed. To keep up with updates, see [CHANGELOG.md](https://git
 |---------------|------------------|
 | 0.0.5         | 16, 18, 20       |
 | 0.0.6         | 20, 22, 24       |
+| 0.0.7         | Deprecated: install fails, use 0.0.8 |
+| 0.0.8         | 20, 22, 24       |
+| 0.0.9         | 22, 24, 26       |
 
 
 ## Resources
