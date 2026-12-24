@@ -6,7 +6,7 @@ git submodule init
 git submodule sync
 git submodule update
 
-for node in 20 22 24
+for node in 22 24 26
 do
   # build image
   docker build -t test$node -f ./docker/Dockerfile.node$node.test .
