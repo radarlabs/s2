@@ -1,3 +1,20 @@
+## Version 0.0.9-beta
+
+- Support Node 26, minimum supported version is now 22
+- Drop support for Node 20
+- Report the native memory of CellUnion, Loop, Polygon and Polyline to V8, so that garbage collection frees it sooner
+- Fix memory leaks in CellUnion#intersection and Polyline#nearlyCovers
+
+## Version 0.0.8
+
+- Fix the install failure in 0.0.7
+
+## Version 0.0.7
+
+- Deprecated: the install fails, use 0.0.8
+- Ship the native binaries in the npm package, for Linux x64, Linux arm64 and macOS arm64
+- Replace node-pre-gyp with prebuildify and node-gyp-build
+
 ## Version 0.0.6
 
 - Support Node 22 & 24, minimum tested version is now 20
