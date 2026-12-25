@@ -39,6 +39,21 @@ test("Polyline#nearlyCovers false", () => {
   expect(polyline.nearlyCovers(newPolyline, 1e-5)).toBe(false);
 });
 
+test("Polyline#nearlyCovers does not leak its argument", () => {
+  // Each leaked copy would hold about 48 KB of vertices, so 5,000 calls would leak about 240 MB.
+  const lls = Array.from({ length: 2000 }, (_, i) => new s2.LatLng(10 + i * 0.001, 20));
+  const line = new s2.Polyline(lls);
+  const other = new s2.Polyline(lls);
+
+  const before = process.memoryUsage().rss;
+  for (let i = 0; i < 5000; i++) {
+    line.nearlyCovers(other, 1e-5);
+  }
+  const growthMB = (process.memoryUsage().rss - before) / 1e6;
+
+  expect(growthMB).toBeLessThan(100);
+});
+
 test("Polyline#getLength", () => {
   expect(polyline.getLength().toFixed(PRECISION)).toBe("805.441648");
 });
